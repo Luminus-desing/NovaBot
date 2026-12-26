@@ -20,8 +20,12 @@ async function start() {
   const sock = makeWASocket({ logger: pino({ level: 'silent' }), auth: state, printQRInTerminal: false });
 
   if (!state.creds.registered) {
-    const code = await sock.requestPairingCode('528136002082');
-    console.log('CODIGO PARA VINCULAR:', code);
+    setTimeout(async () => {
+      try {
+        const code = await sock.requestPairingCode('528136002082');
+        console.log('CODIGO PARA VINCULAR:', code);
+      } catch (e) { console.log('Error codigo, reintenta:', e.message); }
+    }, 5000);
   }
 
   sock.ev.on('creds.update', saveCreds);
