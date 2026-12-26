@@ -1,3 +1,5 @@
+const http = require('http');
+http.createServer((req, res) => { res.end('NovaBot online'); }).listen(process.env.PORT || 10000);
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 const qrcode = require('qrcode-terminal');
