@@ -1,5 +1,6 @@
 const http = require('http');
 http.createServer((req, res) => { res.end('NovaBot online'); }).listen(process.env.PORT || 10000);
+
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 const qrcode = require('qrcode-terminal');
@@ -17,6 +18,11 @@ const BIENVENIDA = `🩸 BIENVENID@ A LEGADO CARMESÍ 🥀\n\nHola, bienvenid@ a
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('auth');
   const sock = makeWASocket({ logger: pino({ level: 'silent' }), auth: state, printQRInTerminal: false });
+
+  if (!state.creds.registered) {
+    const code = await sock.requestPairingCode('528136002082');
+    console.log('CODIGO PARA VINCULAR:', code);
+  }
 
   sock.ev.on('creds.update', saveCreds);
 
